@@ -91,9 +91,9 @@ The RDF file with the OntoLex lemon morph module can be found at [http://www.w3.
 
 <section id="sotd">
 
-This document is an official report of the OntoLex community group. It does not represent the view of single individuals but reflects the consensus and agreement reached as part of the regular group discussions. The report should be regarded as the official specification of lemon.
+This document is a draft of the OntoLex community group, released for public review. It reflects the consensus reached in the group's regular discussions, but it may still change in response to the comments received.
 
-If you wish to make comments regarding this document, please send them to [public-ontolex@w3.org](mailto:public-ontolex@w3.org) (subscribe, archives).
+Comments are welcome, either as [GitHub issues](https://github.com/ontolex/morph/issues) or by email to [public-ontolex@w3.org](mailto:public-ontolex@w3.org) ([subscribe](mailto:public-ontolex-request@w3.org?subject=subscribe), [archives](https://lists.w3.org/Archives/Public/public-ontolex/)).
 
 </section>
 
