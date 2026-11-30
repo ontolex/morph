@@ -117,7 +117,6 @@ The morphology module aims at fulfilling two modelling purposes:
 While the model is not capable of providing fine-grained descriptions of phonological and morphophonological processes, the module is capable of representing the morphological processes that are involved in the formation of lexical entries and forms. The module covers use cases typically found in the representation of dictionary data, such as the representation of inflectional and derivational paradigms, as well as the representation of morphological rules that are used in computational morphology.
 In order to model more complex morphological representations, users can employ the MMoOn Core ontology --- [The Multilingual Morpheme Ontology](https://github.com/MMoOn-Project/MMoOn).
 
-
 The OntoLex-Morph module aims to represent both traditional dictionary content (which contains only abbreviated information about morphological rules and paradigms, often organized in appendices) and structured computational data (morphological dictionaries) as used in language technology, with the goal of making resources from one community more accessible to the other.
 
 ![Overall structure of the OntoLex-Morph module](OntoLex Morph.drawio.png)
@@ -181,15 +180,6 @@ The class [=Morph=] provides a way to represent sub-word elements and attach gra
 </div>
 
 </div>
-
-<!-- <div class="note">
-- can carry `lexinfo:termElement` (for what?)
-- can consist of other morphs [MP: not in the last version of the diagram; is that intended?] [MI: true, this is no longer the case, but LexicalForms can be, using decomp, so I think we cannot restrict it]
-- the model is agnostic as to whether this represents a morpheme or one of its allomorphs, but as a lexical entry
-- meaning: glossing information associated with the morph
-- baseConstraint: (for affixes) contraints on the elements that this morph can be applied to
-- other types of morph (roots, stems, transfix, etc.) are not defined in the module but should be defined in Lexinfo
-</div> -->
 
 The <span about="http://www.w3.org/ns/lemon/ontolex#Affix"><a data-cite="ontolex#Affix">Affix</a> class in the core module is <span property="rdfs:subClassOf" resource="http://www.w3.org/ns/lemon/morph#Morph">a subclass of Morph.</span></span>
 
@@ -266,11 +256,6 @@ The class [=grammatical meaning value=] is used to gloss information associated 
 </div>
 
 </div>
-
-<!-- <div class="note">
-- should use lexinfo resources or instances with `rdfs:label`
-- can represent *either* an individual feature or a feature bundle
-</div> -->
 
 The [=grammatical meaning=] relates an instance of the class [=morph=] to an instance of the class [=grammatical meaning value=]. In addition to morphs, the subject of this property can be a <a data-cite="ontolex#Form">form</a> as an aggregate of morphs or a [=rule=] — a rule stating how the form was formed. More details on the rules can be found in the [corresponding section](#morphological-rules).
 
@@ -374,10 +359,6 @@ As a concrete example, the fact that the English affix -s expresses plural numbe
 ```
 </aside>
 
-<!-- Discussion/History:
-- CC 2022-10-24: by analogy with morph:grammaticalMeaning, this property should also be applicable to rules to specify necessary preconditions.
- -->
-
 The property [=base form=] is used when some of the derived or inflected forms are formed from a non-canonical form of a lexical entry.
 This property is necessary both to represent this information for manual consumption and to be used together with generation rules to provide input data for generating inflected or derived forms.
 
@@ -418,7 +399,6 @@ One example is German verbal inflection (e.g., for *gehen* "to go"), where the c
 
 <section id="morphological-rules">
 
-
 ## Morphological Rules
 
 Morphology in a dictionary is often given in short forms, which the reader must 
@@ -434,13 +414,12 @@ Here are the 4 most common situations regarding when and how the generation happ
 3. Like in the previous case, the lexicon has canonical forms and a set of rules, but the user does not want to pre-generate the forms: the forms are generated on the fly, during or immediately after the querying step.
 4. This can also be a mixture of the two approaches: for most of the entries, there are rules and no pre-generated forms, but for highly irregular forms, ones which require complex morphophonological transformations, the forms are pre-generated: the generation can be started offline or on-the-fly for the entries which have rules.
 
-In order to keep the model from becoming too complex, **one rule** represents an atomic transformation and almost always corresponds to exactly **one morph** (except for e.g. circumfixes that are analysed as two separate morphs). For fusional languages like Latin, it is used to describe the production of exactly **one form** (in the case of inflection) **or** exactly **one lexical entry** (in the case of derivation). <!-- added a clarification about circumfix-like derivation -->
+In order to keep the model from becoming too complex, **one rule** represents an atomic transformation and almost always corresponds to exactly **one morph** (except for e.g. circumfixes that are analysed as two separate morphs). For fusional languages like Latin, it is used to describe the production of exactly **one form** (in the case of inflection) **or** exactly **one lexical entry** (in the case of derivation).
 This does not hold for agglutination, where one form is created by applying several rules (i.e. adding several suffixes). More details on this can be found in the section on [inflection slots](#inflection-slots).
 
 <div class="entity" about="morph:Rule" typeof="owl:Class">
 
 <class property="rdfs:label" lang="en">Rule</class>
-
 
 <div property="rdfs:comment">
 A <dfn>rule</dfn> represents the formal operation applied to a base form to obtain another form (inflectionally or derivationally related to it).
@@ -506,7 +485,6 @@ The Morph module does not limit the exact way to represent these transformations
 
 <dataProperty property="rdfs:label">replacement</dataProperty>
 
-
 <div property="rdfs:comment">
 The <dfn>replacement</dfn> property states the replacement pattern that is involved in a morphological rule for the generation of a form.
 </div>
@@ -520,7 +498,6 @@ The <dfn>replacement</dfn> property states the replacement pattern that is invol
 </div>
 
 The class [=regex replacement=] is used to describe a morphological transformation using a regular expression. The specific syntax to use is the [XPath syntax](https://www.w3.org/TR/xpath-functions/#regex-syntax) for compatibility with SPARQL.
-
 
 <div class="entity" about="morph:RegexReplacement" typeof="owl:Class">
 
@@ -557,7 +534,6 @@ A <dfn>source regex</dfn> is a string pattern which is used as a basis for the s
 </div>
 </div>
 
-
 <div class="entity" about="morph:targetRegex" typeof="owl:DatatypeProperty">
 
 <datatypeProperty property="rdfs:label" lang="en">Target Regex</datatypeProperty>
@@ -586,9 +562,7 @@ A <dfn>source regex</dfn> is a string pattern which is used as a basis for the s
 ```
 </aside>
 
-
 The target can use variables `$N` to refer to the substrings captured by parenthesised expressions in the source string (e.g. `$1` for the first pair of parenthesis, `$2` for the second, etc.).
-
 
 <aside class="example" src="examples/example_9.ttl" title="Formation of German perfect forms">
 
@@ -604,12 +578,6 @@ The target can use variables `$N` to refer to the substrings captured by parenth
 </aside>
 
 In the above example, the source string `^(.*)en$` captures the stem of the verb, which is then used in the target string `ge$1t` to form the perfect tense of the verb. The `ge` prefix is added to the stem, and the `t` suffix is added to indicate the perfect tense, such as *gemacht* "done" from *machen* "to do".
-
-<!--<div class="note">
-TO DISCUSS: RDF 1.1 recommends NFC normalization for all entities.
-
-Unless specified otherwise (in the documentation of a resource), implementations SHOULD provide NFD-normalized Unicode strings for the [=source regex=] and [=target regex=] properties, so that diacritics are separated from the base character as combining characters. This is a best practice that simplifies the writing of rules in many cases, as diacritic and base characters can be manipulated independently from each other.
-<div>-->
 
 </section>
 
@@ -646,13 +614,6 @@ The <dfn>involves</dfn> property links a [=Rule=] to the [=Morph=] that is invol
     morph:involves :ge, :en .
 ```
 </aside>
-
-<!-- TO DISCUSS: This doesn't work! MI: morph:involves was used incorrectly hence it didn't work -->
-
-<!-- <div class="note">
-Note that this does not encode order. <br/> MI: Each rule corresponds to exactly one Morph, so there is no need for ordering
-MI correcting MI: In this case we need two morphs (:auf will be there already, the rule involves only :ge and :en). The ordering will be based on the replacement and adding ordering to morph:consistsOf is on the side of implementations, not on the specs.
-</div> -->
 
 </section>
 
@@ -693,8 +654,6 @@ The <dfn>generates</dfn> property connects a rule to the form generated from it.
 ```
 </aside>
 
-
-
 </section>
 
 </section>
@@ -715,7 +674,6 @@ Inflection rules are used to represent operations that create an inflected form
 from a base form. This is a specific subclass of [=Rule=] for the purpose of 
 modelling inflection.
 
-
 <div class="entity" about="morph:InflectionRule" typeof="owl:Class">
 
 <class property="rdfs:label" lang="en">Inflection Rule</class>
@@ -723,8 +681,6 @@ modelling inflection.
 <div property="rdfs:comment">
 <dfn>Inflection rule</dfn> represents the formal operation applied to a base form of a <a data-cite="ontolex#LexicalEntry">lexical entry</a> to obtain another inflected form of that lexical entry.
 </div>
-
-<!-- **morph:inflectionRule** provides information on how to generate inflected forms and, in the case of a dataset with pre-generated forms, links these forms to InflectionRules that were used to generate them. If inflection slots were used, forms might have several rules attached to them. -->
 
 <div class="description">
 
@@ -768,10 +724,6 @@ The <dfn>inflection</dfn> property links an inflection rule to the inflection cl
 <range>[=Inflection Class=]</range>
 </div>
 </div>
-
-<!-- In the case of fusional morphology — languages like Greek, Latin or English — there is usually only one morph attached to a form that carries information about inflection. The situation is different for languages with agglutination, where each inflectional value is represented by its own morph. In order to represent this, the model has another class.
-
-In a fusional language like Latin, there is no need to have different inflection slots: a single inflection rule (specific for the inflection class to which the lexical entry is assigned) allows for the generation of the genitive singular form as follows: -->
 
 The example below illustrates the modelling of an inflection class and a rule for the generation of the genitive singular of *lupus* in Latin.
 
@@ -850,7 +802,6 @@ The <dfn>slot</dfn> property links an inflection rule to the inflection slot it 
 <range>[=Inflection Slot=]</range>
 </div>
 </div>
-
 
 In order to set the order of morphs, the property [=next=] points from one [=Inflection Slot=] to the next.
 
@@ -1158,7 +1109,6 @@ Furthermore, compounds can have a head -- i.e., a constituent that imposes its m
 </div>
 
 </div>
-
 
 </section>
 
