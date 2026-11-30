@@ -52,36 +52,21 @@ Please regenerate and commit `morph.ttl` whenever a change to `index.md` affects
 
 ## Examples
 
-The listings in `index.md` are the source of the examples. Each example is written in an
-`<aside class="example" src="examples/example_N.ttl">` block, and the files in `examples/` are generated from these
-listings with:
+The files in `examples/` are generated from the example listings in `index.md` (see the
+[OntoLex Style Guide](https://github.com/ontolex/ontolex/blob/draft-1.1/STYLE.md#examples) for how to write
+them). After changing an example, regenerate the files and commit them with the change:
 
 ```bash
 python3 scripts/extract_examples.py
 ```
 
-The GitHub action runs `python3 scripts/extract_examples.py --check` and fails if any file is out of date, so run the
-script and commit the result whenever you change an example. To preview the diagram of a single example, run
-`python3 scripts/convert_to_mermaid.py examples/example_N.ttl`.
-
-## Google Drive Mirror
-
-Some older material of the group is on Google Drive (see the
-[wiki](https://www.w3.org/community/ontolex/wiki/Morphology) for the link) and is only mirrored here, in `minutes/`
-and `data/gdrive/`. To update the mirror, run
-
-```bash
-bash -e ./sync-gdrive.sh
-```
-
-See the notes in `sync-gdrive.sh` for how to configure `rclone`. The script also writes a text export of the minutes
-to `minutes_txt/` to make them searchable.
+The GitHub action fails if any file is out of date.
 
 ## Contributing
 
 We welcome contributions to the Morphology Module. If you find issues, have suggestions, or want to contribute new
 examples, please open an issue or a pull request in this repository. Changes to the specification should follow the
-OntoLex style guide.
+[OntoLex Style Guide](https://github.com/ontolex/ontolex/blob/draft-1.1/STYLE.md).
 
 More information on the module and the work of the group is on the
 [wiki](https://www.w3.org/community/ontolex/wiki/Morphology).
